@@ -1,0 +1,39 @@
+{
+  "settings": {
+    "tailscale_enabled": {
+      "label": "Tailscale",
+      "description": "Show Tailscale status, accounts, and devices when the tailscale CLI is installed."
+    },
+    "easytier_enabled": {
+      "label": "EasyTier",
+      "description": "Show EasyTier mesh status and peers when easytier-cli is installed."
+    },
+    "easytier_name": {
+      "label": "EasyTier display name",
+      "description": "Short name shown in the bar and panel header (e.g. Home)."
+    },
+    "easytier_unit": {
+      "label": "EasyTier systemd unit",
+      "description": "System service used to start and stop EasyTier via Polkit. Leave empty for read-only mode."
+    },
+    "easytier_rpc": {
+      "label": "EasyTier RPC portal",
+      "description": "Optional host:port passed to easytier-cli -p. Leave empty for the local default (127.0.0.1:15888)."
+    },
+    "poll_interval_seconds": {
+      "label": "Refresh interval (seconds)",
+      "description": "How often the background service polls each enabled VPN provider."
+    },
+    "widget_provider": {
+      "label": "VPN providers shown",
+      "description": "Show all enabled VPNs together, or pin this bar widget to a single provider.",
+      "all": "All enabled VPNs",
+      "tailscale": "Tailscale only",
+      "easytier": "EasyTier only"
+    },
+    "widget_show_labels": {
+      "label": "Show network names",
+      "description": "Display network names next to provider icons on horizontal bars."
+    }
+  }
+}

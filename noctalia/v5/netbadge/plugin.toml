@@ -1,0 +1,113 @@
+# Noctalia v5 manifest for Netbadge.
+# Loads from the directory named after the part after the slash (`netbadge`).
+id = "jfhn/netbadge"
+name = "Netbadge"
+version = "0.2.0"
+plugin_api = 42
+author = "Jan Hindges, pwilcke"
+license = "MIT"
+description = "Shows your active VPN networks in the bar, switches networks, toggles VPNs, and lists devices. Supports Tailscale and EasyTier."
+icon = "network"
+tags = ["network", "vpn", "bar", "panel", "service"]
+dependencies = []
+
+[[setting]]
+key = "tailscale_enabled"
+type = "bool"
+label_key = "settings.tailscale_enabled.label"
+description_key = "settings.tailscale_enabled.description"
+default = true
+
+[[setting]]
+key = "easytier_enabled"
+type = "bool"
+label_key = "settings.easytier_enabled.label"
+description_key = "settings.easytier_enabled.description"
+default = true
+
+[[setting]]
+key = "easytier_name"
+type = "string"
+label_key = "settings.easytier_name.label"
+description_key = "settings.easytier_name.description"
+default = "EasyTier"
+visible_when = { key = "easytier_enabled", values = ["true"] }
+
+[[setting]]
+key = "easytier_unit"
+type = "string"
+label_key = "settings.easytier_unit.label"
+description_key = "settings.easytier_unit.description"
+default = "easytier.service"
+visible_when = { key = "easytier_enabled", values = ["true"] }
+
+[[setting]]
+key = "easytier_rpc"
+type = "string"
+label_key = "settings.easytier_rpc.label"
+description_key = "settings.easytier_rpc.description"
+default = ""
+visible_when = { key = "easytier_enabled", values = ["true"] }
+
+[[setting]]
+key = "poll_interval_seconds"
+type = "int"
+label_key = "settings.poll_interval_seconds.label"
+description_key = "settings.poll_interval_seconds.description"
+default = 5
+min = 2
+max = 60
+
+[[service]]
+id = "service"
+entry = "service.luau"
+
+[[widget]]
+id = "badge"
+entry = "widget.luau"
+
+  [[widget.setting]]
+  key = "provider"
+  type = "select"
+  label_key = "settings.widget_provider.label"
+  description_key = "settings.widget_provider.description"
+  default = "all"
+  options = [
+    { value = "all", label_key = "settings.widget_provider.all" },
+    { value = "tailscale", label_key = "settings.widget_provider.tailscale" },
+    { value = "easytier", label_key = "settings.widget_provider.easytier" },
+  ]
+
+  [[widget.setting]]
+  key = "show_labels"
+  type = "bool"
+  label_key = "settings.widget_show_labels.label"
+  description_key = "settings.widget_show_labels.description"
+  default = true
+
+[[panel]]
+id = "panel"
+entry = "panel.luau"
+width = 460
+height = 540
+placement = "attached"
+open_near_click = true
+keyboard_focus = "exclusive"
+capture_keys = [
+  "Up",
+  "Down",
+  "Left",
+  "Right",
+  "j",
+  "k",
+  "h",
+  "l",
+  "t",
+  "Tab",
+  "Shift+Tab",
+  "Home",
+  "End",
+  "Return",
+  "KP_Enter",
+  "space",
+]
