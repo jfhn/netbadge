@@ -1,0 +1,15 @@
+{
+  "id": "netbadge",
+  "name": "Netbadge",
+  "author": "Jan Hindges",
+  "description": "Shows the current VPN network in the bar, switches networks, and lists devices. Supports Tailscale.",
+  "version": "0.1.0",
+  "entryPoints": {
+    "main": "Main.qml",
+    "barWidget": "BarWidget.qml",
+    "panel": "Panel.qml"
+  },
+  "metadata": {
+    "icon": "network"
+  }
+}
